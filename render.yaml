@@ -1,0 +1,16 @@
+# Render Blueprint - keep this file at the repo root; the API itself lives in ./backend (rootDir).
+# DATABASE_URL: paste a Neon connection string (permanent free Postgres) - see README.
+services:
+  - type: web
+    name: fittrack-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    healthCheckPath: /health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        value: "*"

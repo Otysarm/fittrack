@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "FitTrack",
+    "slug": "fittrack",
+    "scheme": "fittrack",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": { "backgroundColor": "#0B4A9E" },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.yourname.fittrack",
+      "infoPlist": {
+        "NSHealthShareUsageDescription": "FitTrack reads your steps and active calories to track your daily goals.",
+        "NSHealthUpdateUsageDescription": "FitTrack does not write health data."
+      },
+      "entitlements": { "com.apple.developer.healthkit": true }
+    },
+    "android": {
+      "package": "com.yourname.fittrack",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B4A9E",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.health.READ_STEPS",
+        "android.permission.health.READ_ACTIVE_CALORIES_BURNED"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": { "favicon": "./assets/favicon.png", "bundler": "metro" },
+    "plugins": [
+      "expo-secure-store",
+      ["expo-notifications", { "color": "#0B4A9E" }],
+      ["expo-build-properties", { "android": { "minSdkVersion": 26 } }],
+      "react-native-health-connect",
+      ["react-native-health", { "isClinicalDataEnabled": false }]
+    ],
+    "extra": { "eas": { "projectId": "" } }
+  }
+}
